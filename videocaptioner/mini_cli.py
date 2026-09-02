@@ -829,7 +829,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print("whisper-api needs --whisper-api-key", file=sys.stderr)
         return 2
     if config.split == "llm" and not config.llm_api_key:
-        print(" --split llm needs --llm-api-key", file=sys.stderr)
+        print("--split llm needs --llm-api-key", file=sys.stderr)
         return 2
     if config.need_translate and config.translator == "llm" and not config.llm_api_key:
         print("LLM translator needs --llm-api-key", file=sys.stderr)

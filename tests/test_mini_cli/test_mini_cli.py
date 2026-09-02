@@ -25,16 +25,16 @@ from videocaptioner.mini_cli import (
     split_to_word_segments,
 )
 
-
 CJK_WORDS = [
     Seg("大", 0, 200),
     Seg("家", 200, 400),
     Seg("好", 400, 600),
     Seg("今", 1600, 1800),
     Seg("天", 1800, 2000),
-    Seg("气", 2000, 2200),
-    Seg("真", 2200, 2400),
-    Seg("好", 2400, 2600),
+    Seg("天", 2000, 2200),
+    Seg("气", 2200, 2400),
+    Seg("真", 2400, 2600),
+    Seg("好", 2600, 2800),
 ]
 
 
@@ -88,7 +88,7 @@ class TestSentenceSplit:
         assert sentences[0].start == 0
         assert sentences[0].end == 600
         assert sentences[1].start == 1600
-        assert sentences[1].end == 2600
+        assert sentences[1].end == 2800
 
     def test_rules_split_long_cjk_line(self):
         words = [Seg(ch, i * 100, i * 100 + 80) for i, ch in enumerate("这是一句非常非常非常非常非常非常长的中文测试句子")]
@@ -119,7 +119,7 @@ class TestSrtRoundtrip:
     def test_render_and_parse_bilingual(self):
         segs = [
             Seg("大家好", 0, 600, translated="Hello everyone"),
-            Seg("今天天气真好", 1600, 2600, translated="The weather is great today"),
+            Seg("今天天气真好", 1600, 2800, translated="The weather is great today"),
         ]
         text = render_srt(segs, layout="target-above")
         assert "Hello everyone" in text
